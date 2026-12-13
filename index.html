@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Hangout 2027 ✶ dear besti-besti</title>
+<meta name="description" content="Kamu diundang! Rayakan tahun baru bareng di The First Hangout 2027 — 2 Januari di Rea's.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poiret+One&family=Gloock&family=Karla:wght@400;600;800&family=Bungee&family=Bungee+Shade&family=Monoton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdfbf1; --paper:#f7f2e2; --ink:#5b5b5b; --ink2:#3a3a3a;
+  --purple:#876088; --blue:#8dd3e6; --lime:#c3cf1b; --orange:#f37d44; --yellow:#f4bf36; --pink:#ea6083;
+  --script:"Pinyon Script", cursive; --deco:"Poiret One", sans-serif; --serif:"Gloock", serif; --body:"Karla", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink2);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- stop-motion toolkit ---------- */
+/* "boiling line": swap between 3 rough filters, one frame each */
+.boil{animation:boil .36s steps(1) infinite}
+@keyframes boil{0%{filter:url(#rough0)}33%{filter:url(#rough1)}66%{filter:url(#rough2)}}
+.jit{animation:jit .5s steps(1) infinite}
+@keyframes jit{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(1px,-1px) rotate(-.6deg)}50%{transform:translate(-1px,1px) rotate(.4deg)}75%{transform:translate(1px,1px) rotate(-.2deg)}}
+@media (prefers-reduced-motion:reduce){.boil,.jit,.star,.pot,.bulb,.marquee-bulbs i{animation:none!important}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:6vh 6vw 4vh;overflow:hidden;display:flex;flex-direction:column}
+.star-layer{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;pointer-events:auto;cursor:pointer;width:var(--s);height:var(--s);
+  animation:spin var(--spd,6s) steps(8) infinite;}
+.star svg{width:100%;height:100%;display:block;overflow:visible}
+.star .wrap{width:100%;height:100%;transition:transform .12s steps(2)}
+.star:hover .wrap{transform:scale(1.18)}
+.star.pop .wrap{animation:pop .5s steps(4)}
+@keyframes spin{to{transform:rotate(var(--dir,360deg))}}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(20deg)}50%{transform:scale(.6) rotate(-15deg)}75%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;gap:20px}
+.dear{font-family:var(--script);font-size:clamp(40px,7vw,84px);line-height:.95;color:var(--ink);margin:2vh 0 0 12vw;transform:rotate(8deg)}
+.dear span{display:block;margin-left:-.6em}
+.invited{font-family:var(--deco);text-align:right;color:var(--ink);line-height:.9;font-weight:400}
+.invited small{display:block;font-size:clamp(26px,4vw,50px)}
+.invited b{display:block;font-weight:400;font-size:clamp(46px,8vw,100px);letter-spacing:-.02em}
+.hero-mid{position:relative;z-index:2;text-align:center;margin:auto 0}
+.celebrate{font-family:var(--script);font-size:clamp(64px,13vw,170px);line-height:.9;color:var(--ink);margin:0}
+.celebrate .to{font-size:.45em;vertical-align:.4em;margin-right:.1em}
+.ny{display:block;font-size:.62em;margin-left:20%}
+.together{font-family:var(--deco);font-size:clamp(20px,2.4vw,30px);margin:3vh 0 1vh;color:var(--ink)}
+.firsthang{font-family:var(--script);font-size:clamp(46px,7vw,92px);line-height:1;color:var(--ink)}
+.y2027{font-family:var(--serif);font-size:clamp(110px,22vw,290px);line-height:.85;color:var(--ink);letter-spacing:-.02em;display:inline-flex}
+.y2027 span{display:inline-block;cursor:pointer;transition:transform .1s steps(2)}
+.y2027 span:hover{transform:translateY(-8px) rotate(-4deg)}
+.y2027 span.hop{animation:hop .6s steps(5)}
+@keyframes hop{0%{transform:none}20%{transform:translateY(-40px) rotate(-8deg)}40%{transform:translateY(-55px) rotate(6deg)}60%{transform:translateY(-20px) rotate(-3deg)}80%{transform:translateY(4px) scaleY(.9)}100%{transform:none}}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;position:relative;z-index:2;flex-wrap:wrap}
+.when{font-family:var(--deco);color:var(--ink);line-height:.85}
+.when .m{font-size:clamp(30px,4vw,48px)}
+.when .d{font-size:clamp(70px,9vw,120px);font-family:var(--deco);font-weight:400;display:block}
+.when .p{font-size:clamp(30px,4vw,48px)}
+.rsvp-line{text-align:right;font-family:var(--deco);font-size:clamp(18px,2.2vw,30px);color:var(--ink)}
+.rsvp-line em{display:block;font-family:var(--script);font-style:normal;font-size:1.05em;margin-top:6px}
+.countdown{display:flex;gap:10px;justify-content:center;margin-top:3vh}
+.cd{background:var(--ink2);color:var(--cream);border-radius:6px;padding:8px 10px 4px;min-width:72px;text-align:center;box-shadow:4px 4px 0 var(--yellow)}
+.cd b{font-family:var(--serif);font-size:34px;font-weight:400;display:block;line-height:1}
+.cd b.tick{animation:tick .3s steps(3)}
+@keyframes tick{0%{transform:rotateX(90deg)}50%{transform:rotateX(40deg)}100%{transform:none}}
+.cd small{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.scroll-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-family:var(--deco);font-size:15px;z-index:3;animation:bob 1.2s steps(3) infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:0;z-index:40;background:rgba(253,251,241,.92);backdrop-filter:blur(6px);border-bottom:2px dashed #d8d1bb;display:flex;gap:6px;justify-content:center;padding:10px;flex-wrap:wrap}
+nav.top a{text-decoration:none;font-family:var(--deco);font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid var(--ink2);font-size:15px;background:#fff;box-shadow:2px 2px 0 var(--ink2);transition:transform .1s steps(2)}
+nav.top a:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:4px 4px 0 var(--ink2)}
+nav.top a:nth-child(1):hover{background:var(--blue)}nav.top a:nth-child(2):hover{background:var(--yellow)}nav.top a:nth-child(3):hover{background:var(--lime)}nav.top a:nth-child(4):hover{background:var(--pink);color:#fff}nav.top a:nth-child(5):hover{background:var(--purple);color:#fff}
+
+/* ---------- sections ---------- */
+section.blk{max-width:1100px;margin:0 auto;padding:90px 22px 60px;position:relative}
+.kicker{font-family:var(--deco);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--orange)}
+h2{font-family:var(--script);font-weight:400;font-size:clamp(54px,8vw,96px);line-height:1;margin:.05em 0 .25em;color:var(--ink2)}
+.lede{max-width:640px;font-size:18px}
+.demo-note{background:var(--yellow);border:2px solid var(--ink2);padding:10px 14px;border-radius:8px;font-size:14px;margin:0 auto 0;max-width:1100px;display:none}
+.demo-note.on{display:block}
+
+/* ---------- RSVP ---------- */
+.rsvp-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+@media (max-width:860px){.rsvp-grid{grid-template-columns:1fr}}
+form.card{background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--blue);position:relative}
+.field{margin-bottom:18px}
+.field label,.legend{display:block;font-weight:800;margin-bottom:6px;font-size:15px}
+.field .hint{font-weight:400;color:#888;font-size:13px}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:2px solid var(--ink2);border-radius:10px;background:var(--cream);outline:none;transition:box-shadow .1s steps(2)}
+.field input:focus,.field textarea:focus{box-shadow:4px 4px 0 var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;margin:0}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 14px;border:2px solid var(--ink2);border-radius:999px;background:#fff;font-weight:600;font-size:15px;transition:transform .1s steps(2)}
+.chips label:hover span{transform:rotate(-3deg)}
+.chips input:checked+span{background:var(--c,var(--yellow));box-shadow:3px 3px 0 var(--ink2);transform:translate(-2px,-2px)}
+.chips input:focus-visible+span{outline:3px solid var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 120px;gap:12px}
+.dupe{display:none;margin-top:8px;background:#fff3c4;border:2px dashed var(--orange);border-radius:8px;padding:8px 12px;font-size:14px}
+.dupe.on{display:block;animation:jit .4s steps(1) 3}
+.btn{cursor:pointer;border:2.5px solid var(--ink2);border-radius:12px;padding:12px 22px;font-weight:800;background:var(--pink);color:#fff;font-size:18px;box-shadow:4px 4px 0 var(--ink2);transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink2)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink2)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:var(--yellow);color:var(--ink2)}
+.form-msg{margin-top:12px;font-weight:600;min-height:1.4em}
+.welcome-back{background:var(--lime);border-radius:8px;padding:6px 12px;font-size:14px;margin-bottom:14px;display:none}
+.welcome-back.on{display:block}
+
+/* ticket */
+.ticket-wrap{position:sticky;top:80px}
+.ticket{background:var(--paper);border:2.5px solid var(--ink2);border-radius:14px;padding:26px 26px 22px;position:relative;transform:rotate(2deg);min-height:300px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink2);transform:translateY(-50%)}
+.ticket::before{left:-17px;border-left-color:transparent;border-bottom-color:transparent;transform:translateY(-50%) rotate(45deg)}
+.ticket::after{right:-17px;border-right-color:transparent;border-top-color:transparent;transform:translateY(-50%) rotate(45deg)}
+.ticket .t-head{font-family:var(--deco);font-weight:700;letter-spacing:.15em;font-size:13px;border-bottom:2px dashed var(--ink);padding-bottom:8px;display:flex;justify-content:space-between}
+.ticket .t-name{font-family:var(--script);font-size:60px;line-height:1.05;margin:12px 0 4px;color:var(--ink2);word-break:break-word}
+.ticket .t-row{font-size:15px;margin:4px 0}
+.ticket .t-row b{font-family:var(--deco);font-weight:700;letter-spacing:.05em}
+.stamp{position:absolute;right:18px;bottom:16px;border:3px solid var(--pink);color:var(--pink);font-family:"Bungee",sans-serif;padding:6px 10px;border-radius:8px;transform:rotate(-14deg);font-size:15px;opacity:0;text-align:center;line-height:1.1}
+.stamp small{display:block;font-family:var(--body);font-size:10px;font-weight:800}
+.stamp.on{animation:stamp .5s steps(4) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(3)}40%{opacity:1;transform:rotate(-10deg) scale(1.6)}70%{transform:rotate(-16deg) scale(.85)}100%{opacity:.9;transform:rotate(-14deg) scale(1)}}
+.ticket.empty .t-name{color:#bbb}
+
+/* ---------- rundown ---------- */
+.timeline{list-style:none;padding:0;margin:30px 0 0;position:relative}
+.timeline::before{content:"";position:absolute;left:94px;top:8px;bottom:8px;border-left:3px dotted var(--ink)}
+.timeline li{display:grid;grid-template-columns:80px 30px 1fr;gap:14px;align-items:start;padding:12px 0;cursor:default}
+.timeline .tm{font-family:var(--serif);font-size:24px;text-align:right;line-height:1.2}
+.timeline .dot{width:28px;height:28px;margin-top:2px;position:relative;z-index:1}
+.timeline li:hover .dot{animation:spin 1s steps(8) infinite}
+.timeline .ev{background:#fff;border:2px solid var(--ink2);border-radius:12px;padding:10px 16px;box-shadow:4px 4px 0 var(--c,var(--yellow));transition:transform .1s steps(2)}
+.timeline li:hover .ev{transform:rotate(-1deg) translateX(4px)}
+.timeline .ev b{font-size:18px;display:block}
+.timeline .ev span{font-size:15px;color:#666}
+.timeline li.now .ev{background:var(--yellow)}
+@media (max-width:560px){.timeline::before{left:74px}.timeline li{grid-template-columns:60px 30px 1fr;gap:8px}.timeline .tm{font-size:19px}}
+.where{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.where div{border:2px dashed var(--ink);border-radius:12px;padding:10px 16px;font-size:15px}
+
+/* ---------- potluck board ---------- */
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 26px}
+.stat{background:#fff;border:2.5px solid var(--ink2);border-radius:12px;padding:10px 18px;box-shadow:4px 4px 0 var(--lime)}
+.stat b{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1;display:block}
+.stat small{font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.needs{background:var(--pink);color:#fff;border:2.5px solid var(--ink2);border-radius:12px;padding:10px 16px;font-weight:700;display:none;align-self:center}
+.needs.on{display:block;animation:jit .5s steps(1) infinite}
+.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.col{background:var(--paper);border:2.5px solid var(--ink2);border-radius:14px;padding:12px;min-height:220px}
+.col h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--deco);font-weight:700}
+.col h3 .n{background:var(--c);color:var(--ink2);border:2px solid var(--ink2);border-radius:999px;min-width:28px;height:28px;display:inline-grid;place-items:center;font-family:var(--body);font-size:14px}
+.plate{background:#fff;border:2px solid var(--ink2);border-radius:50px 50px 14px 14px;padding:10px 12px 8px;margin-bottom:10px;text-align:center;position:relative;animation:drop .45s steps(4) both}
+.plate:nth-child(odd){transform:rotate(-1.5deg)}.plate:nth-child(even){transform:rotate(1.5deg)}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px) rotate(-8deg)}50%{opacity:1;transform:translateY(6px) rotate(4deg)}100%{opacity:1}}
+.plate b{display:block;font-size:15px;line-height:1.25;word-break:break-word}
+.plate small{font-size:12px;color:#777}
+.plate .por{position:absolute;top:-8px;right:-6px;background:var(--c);border:2px solid var(--ink2);border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px}
+.col .empty{font-size:13px;color:#999;text-align:center;padding:24px 4px;border:2px dashed #ccc;border-radius:12px}
+.wishes{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.wish{width:190px;min-height:150px;padding:16px 14px 12px;background:var(--c);border:2px solid var(--ink2);box-shadow:3px 4px 0 rgba(0,0,0,.25);transform:rotate(var(--r));font-size:15px;transition:transform .12s steps(2);position:relative}
+.wish::before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:18px;background:rgba(255,255,255,.6);transform:translateX(-50%) rotate(-3deg);border:1px solid rgba(0,0,0,.1)}
+.wish:hover{transform:rotate(0) scale(1.06);z-index:2}
+.wish q{font-family:var(--script);font-size:28px;line-height:1.05;display:block;quotes:none;margin:6px 0 8px;word-break:break-word}
+.wish small{font-weight:800}
+h3.sub{font-family:var(--script);font-weight:400;font-size:52px;margin:50px 0 0}
+
+/* walking casserole */
+.pot-track{position:relative;height:120px;margin-top:30px;border-bottom:3px solid var(--ink2);overflow:hidden}
+.pot{position:absolute;bottom:0;left:0;width:96px;height:96px;cursor:pointer;animation:walk 16s steps(48) infinite alternate}
+.pot .flip{width:100%;height:100%;animation:face 32s steps(1) infinite}
+@keyframes walk{to{left:calc(100% - 96px)}}
+@keyframes face{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.pot .legL{animation:legA .3s steps(1) infinite}.pot .legR{animation:legA .3s steps(1) infinite reverse}
+@keyframes legA{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pot .lid{transform-origin:30px 38px;transition:transform .2s steps(3)}
+.pot.open .lid{transform:translate(-6px,-22px) rotate(-30deg)}
+.pot .steam{opacity:0}.pot.open .steam{opacity:1;animation:boil .3s steps(1) infinite}
+.bubble{position:absolute;bottom:104px;background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;width:230px;display:none;z-index:3}
+.bubble.on{display:block;animation:pop .35s steps(3)}
+
+/* ---------- rules: fortune cookies ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:30px}
+.rule{perspective:900px;height:230px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.rule .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s steps(5)}
+.rule.flip .in{transform:rotateY(180deg)}
+.rule .f,.rule .b{position:absolute;inset:0;backface-visibility:hidden;border:2.5px solid var(--ink2);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.rule .f{background:var(--c);align-items:center;justify-content:center;text-align:center}
+.rule .f .num{font-family:var(--serif);font-size:80px;line-height:1;color:var(--ink2)}
+.rule .f .t{font-family:var(--deco);font-weight:700;font-size:17px;margin-top:4px}
+.rule .f .tap{font-size:12px;margin-top:10px;opacity:.7;letter-spacing:.1em;text-transform:uppercase}
+.rule .b{background:#fff;transform:rotateY(180deg);box-shadow:inset 0 0 0 6px var(--c)}
+.rule .b b{font-family:var(--script);font-weight:400;font-size:34px;line-height:1;margin-bottom:6px;color:var(--ink2)}
+.rule .b p{margin:0;font-size:15px}
+.rule .b .lucky{margin-top:auto;font-size:12px;color:#888;border-top:1px dashed #bbb;padding-top:6px}
+.rule:hover .f{animation:jit .4s steps(1) infinite}
+
+/* ---------- jeopardy: locked vault ---------- */
+#jeopardy{max-width:none;padding-left:0;padding-right:0;background:repeating-conic-gradient(var(--ink2) 0 25%,#4a4a4a 0 50%) 0 0/48px 48px;color:#fff;margin-top:40px}
+#jeopardy .inner{max-width:1200px;margin:0 auto;padding:0 18px}
+#jeopardy h2{color:#fff}
+.vault{max-width:460px;margin:20px auto 10px;background:var(--cream);color:var(--ink2);border:4px solid #111;border-radius:20px;padding:28px;text-align:center;box-shadow:10px 10px 0 var(--pink);position:relative}
+.vault .lock{width:90px;height:90px;margin:0 auto 10px}
+.vault .lock .shackle{transition:transform .3s steps(3)}
+.vault.unlocking .lock .shackle{transform:translateY(-14px) rotate(-20deg);transform-origin:70px 40px}
+.vault p{margin:6px 0 16px}
+.vault form{display:flex;gap:8px}
+.vault input{flex:1;padding:12px 14px;border:3px solid #111;border-radius:10px;background:#fff;font-family:"Bungee",sans-serif;letter-spacing:.15em;min-width:0}
+.vault.shake{animation:shake .45s steps(6)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-12px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+.vault .err{color:var(--pink);font-weight:800;min-height:1.4em;margin-top:10px}
+
+/* ---------- jeopardy: game ---------- */
+.game{display:none;padding-bottom:30px}
+.game.on{display:block}
+.marquee{position:relative;background:#c4252f;border:5px solid #111;border-radius:22px;padding:22px 20px;text-align:center;margin:10px auto 22px;box-shadow:0 10px 0 #111}
+.marquee h3{margin:0;font-family:"Bungee Shade",cursive;font-weight:400;font-size:clamp(28px,5.2vw,64px);color:var(--yellow);line-height:1.05;text-shadow:3px 3px 0 #111}
+.marquee .sub{font-family:"Monoton",cursive;font-size:clamp(14px,2vw,22px);color:#fff;letter-spacing:.1em}
+.marquee-bulbs{position:absolute;inset:6px;pointer-events:none}
+.marquee-bulbs i{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 10px #ffd84a;animation:bulb .6s steps(1) infinite}
+.marquee-bulbs i:nth-child(odd){animation-delay:-.3s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.2;box-shadow:none}}
+.jboard{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:10px;overflow-x:auto;padding:6px 6px 14px}
+.jcat{background:#111;color:var(--yellow);border-radius:12px;padding:12px 8px;min-height:84px;display:grid;place-items:center;text-align:center;font-family:"Bungee",sans-serif;font-size:clamp(11px,1.3vw,16px);line-height:1.15;text-transform:uppercase;border:3px solid var(--c);transform:rotate(var(--r))}
+.tile{position:relative;border:4px solid #111;border-radius:14px;background:var(--c);color:#111;font-family:"Bungee",sans-serif;font-size:clamp(26px,3.6vw,46px);min-height:92px;cursor:pointer;box-shadow:0 7px 0 #111;transition:transform .08s steps(2),box-shadow .08s steps(2);overflow:hidden}
+.tile::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.18) 10px 20px);pointer-events:none}
+.tile:hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 11px 0 #111}
+.tile:active{transform:translateY(5px);box-shadow:0 2px 0 #111}
+.tile:focus-visible{outline:4px solid #fff}
+.tile.used{background:#3a3a3a;color:#555;box-shadow:0 3px 0 #111;cursor:pointer}
+.tile.used::before{content:"✶";position:absolute;inset:0;display:grid;place-items:center;color:#5a5a5a;font-size:.8em}
+.tile.used span{visibility:hidden}
+.teams{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.team{background:var(--cream);color:#111;border:4px solid #111;border-radius:14px;padding:10px 12px;min-width:170px;text-align:center;box-shadow:5px 5px 0 var(--c)}
+.team input{width:100%;border:0;border-bottom:2px dashed #111;background:transparent;text-align:center;font-weight:800;font-size:17px;padding:2px;outline:none}
+.team .score{font-family:"Bungee",sans-serif;font-size:34px;line-height:1.2}
+.team .score.bump{animation:pop .4s steps(3)}
+.team .score.neg{color:#c4252f}
+.team .ctr{display:flex;gap:6px;justify-content:center}
+.team .ctr button{border:2px solid #111;background:#fff;border-radius:8px;width:36px;height:30px;cursor:pointer;font-weight:800}
+.team .del{font-size:11px;background:none;border:0;cursor:pointer;color:#888;margin-top:4px;text-decoration:underline}
+.game-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.game-tools button{border:3px solid #111;background:var(--yellow);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #111}
+.game-tools button.ghost{background:var(--cream)}
+.kbd{font-size:13px;color:#ddd;text-align:center;margin-top:12px}
+.kbd kbd{background:#fff;color:#111;border-radius:4px;padding:1px 6px;font-family:var(--body);font-weight:800}
+
+/* clue modal */
+.clue{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.65);padding:16px}
+.clue.on{display:grid}
+.clue .card{width:min(1000px,100%);max-height:96vh;overflow:auto;background:#2830a0;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.12) 0 10%,transparent 11%),radial-gradient(circle at 85% 80%,rgba(255,255,255,.1) 0 14%,transparent 15%);border:6px solid var(--yellow);border-radius:24px;padding:24px 26px 26px;color:#fff;text-align:center;box-shadow:0 0 0 6px #111,14px 14px 0 6px var(--pink);animation:zoomstep .4s steps(4)}
+@keyframes zoomstep{0%{transform:scale(.15) rotate(-12deg)}33%{transform:scale(.55) rotate(6deg)}66%{transform:scale(1.08) rotate(-2deg)}100%{transform:none}}
+.clue .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:"Bungee",sans-serif;font-size:15px;color:var(--yellow)}
+.clue .hd .pts{background:var(--yellow);color:#111;border-radius:999px;padding:4px 14px;font-size:20px}
+.clue .x{background:none;border:2px solid #fff;color:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px}
+.clue .q{font-family:var(--body);font-weight:800;font-size:clamp(22px,3.6vw,44px);line-height:1.25;margin:30px 0;text-wrap:balance}
+.clue .a{display:none;border-top:4px dotted #fff;padding-top:20px;margin-top:10px}
+.clue .a.on{display:block;animation:pop .45s steps(4)}
+.clue .a .lbl{font-family:"Monoton",cursive;color:var(--yellow);font-size:clamp(16px,2vw,22px)}
+.clue .a .ans{font-family:"Bungee",sans-serif;font-size:clamp(22px,3.6vw,42px);line-height:1.2;margin:8px 0 18px;color:var(--yellow);text-shadow:3px 3px 0 #111}
+.clue .reveal{font-family:"Bungee",sans-serif;font-size:18px;background:var(--yellow);color:#111;border:4px solid #111;border-radius:12px;padding:10px 22px;cursor:pointer;box-shadow:0 6px 0 #111}
+.clue .reveal:active{transform:translateY(4px);box-shadow:0 2px 0 #111}
+.award{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.award .tm{background:rgba(255,255,255,.1);border:2px solid #fff;border-radius:12px;padding:8px 10px}
+.award .tm div{font-weight:800;font-size:15px;margin-bottom:6px}
+.award button{border:3px solid #111;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:800;margin:0 2px}
+.award .yes{background:var(--lime)}.award .no{background:var(--pink);color:#fff}
+.award .tm.done{opacity:.45}
+
+/* burst + misc */
+.burst{position:fixed;pointer-events:none;z-index:200;width:22px;height:22px;margin:-11px 0 0 -11px;animation:fly .6s steps(5) forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4) rotate(0)}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(180deg);opacity:0}}
+.confetti{position:fixed;top:-20px;z-index:200;pointer-events:none;width:14px;height:14px;animation:fall var(--t) steps(14) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--rot));}}
+footer{text-align:center;padding:50px 20px 60px;font-family:var(--deco);font-size:18px}
+footer .s{font-family:var(--script);font-size:40px;display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink2);color:#fff;padding:10px 18px;border-radius:999px;z-index:300;font-weight:700;display:none}
+.toast.on{display:block;animation:pop .35s steps(3)}
+</style>
+</head>
+<body>
+
+<!-- rough-edge filters used by the stop-motion "boil" effect -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough0"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  <filter id="rough1"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  <filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+</svg>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="star-layer" id="stars"></div>
+  <div class="hero-top">
+    <p class="dear boil">dear<span>besti-besti</span></p>
+    <p class="invited boil"><small>you're</small><b>invited!</b></p>
+  </div>
+  <div class="hero-mid">
+    <h1 class="celebrate boil"><span class="to">to</span>Celebrate<span class="ny">New Years</span></h1>
+    <div class="together">together, at....</div>
+    <div class="firsthang boil">The First Hangout</div>
+    <div class="y2027" id="y2027" title="klik angkanya!"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+    <div class="countdown" id="countdown" aria-label="Hitung mundur"></div>
+  </div>
+  <div class="hero-bot">
+    <div class="when boil"><span class="m">January</span><span class="d">2nd</span><span class="p">at Rea's</span></div>
+    <div class="rsvp-line">*RSVP: what do you want to be in 2027?<em>*stands for "respond soon very please"</em></div>
+  </div>
+  <a class="scroll-hint" href="#rsvp">scroll ↓ (klik bintangnya juga boleh)</a>
+</header>
+
+<nav class="top" aria-label="Bagian halaman">
+  <a href="#rsvp">✶ RSVP</a><a href="#rundown">✶ Rundown</a><a href="#potluck">✶ Potluck</a><a href="#aturan">✶ Aturan</a><a href="#jeopardy">✶ Jeopardy</a>
+</nav>
+
+<div class="demo-note" id="demoNote" style="margin-top:16px">
+  ⚠️ Mode demo: belum tersambung ke Google Sheet, jadi RSVP cuma tersimpan di browser ini. Isi <code>CONFIG.SCRIPT_URL</code> dulu sebelum dibagikan.
+</div>
+
+<!-- ============ RSVP ============ -->
+<section class="blk" id="rsvp">
+  <div class="kicker">respond soon very please</div>
+  <h2 class="boil">RSVP, besti!</h2>
+  <p class="lede">Isi nama kamu, jawab pertanyaan paling penting tahun ini, dan kasih tahu mau bawa apa ke meja potluck. Udah pernah isi? Isi lagi pakai nama yang sama untuk ganti jawabanmu.</p>
+  <div class="rsvp-grid">
+    <form class="card" id="rsvpForm" autocomplete="on">
+      <div class="welcome-back" id="welcomeBack"></div>
+      <div class="field">
+        <label for="fName">Nama kamu</label>
+        <input id="fName" name="name" required maxlength="60" placeholder="contoh: Rea">
+      </div>
+      <div class="field">
+        <label for="fWish">Di 2027, kamu mau jadi apa? <span class="hint">(serius atau ngaco, dua-duanya sah)</span></label>
+        <input id="fWish" name="wish" maxlength="160" placeholder="contoh: orang yang tidur jam 10 malam">
+      </div>
+      <div class="field">
+        <span class="legend" id="catLegend">Kamu bawa kategori apa?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="catLegend" id="catChips"></div>
+      </div>
+      <div class="field">
+        <label for="fItem">Bawa apa persisnya?</label>
+        <div class="row2">
+          <input id="fItem" name="item" maxlength="80" placeholder="contoh: Odadog 2 lusin" required>
+          <input id="fPor" name="portions" type="number" min="1" max="99" placeholder="porsi" aria-label="Untuk berapa porsi">
+        </div>
+        <div class="dupe" id="dupe" role="status"></div>
+      </div>
+      <div class="field">
+        <label for="fNote">Pesan buat host <span class="hint">(opsional: alergi, datang telat, dll.)</span></label>
+        <textarea id="fNote" name="note" rows="2" maxlength="200"></textarea>
+      </div>
+      <button class="btn" id="submitBtn" type="submit">Kirim RSVP ✶</button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+
+    <div class="ticket-wrap">
+      <div class="ticket empty" id="ticket">
+        <div class="t-head"><span>ADMIT ONE BESTI</span><span>02·01·2027</span></div>
+        <div class="t-name" id="tName">nama kamu</div>
+        <div class="t-row"><b>BAWA:</b> <span id="tItem">…</span></div>
+        <div class="t-row"><b>2027 MAU JADI:</b> <span id="tWish">…</span></div>
+        <div class="t-row"><b>LOKASI:</b> Rea's</div>
+        <div class="stamp" id="stamp">RSVP'D!<small>respond soon very please</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUNDOWN ============ -->
+<section class="blk" id="rundown">
+  <div class="kicker">sabtu, 2 januari 2027</div>
+  <h2 class="boil">Rundown</h2>
+  <p class="lede">Jamnya fleksibel kayak janji "otw" kita semua, tapi kira-kira begini alurnya:</p>
+  <ol class="timeline" id="timeline"></ol>
+  <div class="where">
+    <div>📍 <b>Tempat:</b> Rea's (alamat lengkap dikirim di grup)</div>
+    <div>👗 <b>Dresscode:</b> pakai warna bintang favoritmu</div>
+  </div>
+</section>
+
+<!-- ============ POTLUCK ============ -->
+<section class="blk" id="potluck">
+  <div class="kicker">siapa bawa apa</div>
+  <h2 class="boil">Meja Potluck</h2>
+  <p class="lede">Papan ini update otomatis dari RSVP. Cek dulu sebelum belanja biar nggak ada tragedi lima es teh.</p>
+  <div class="stats">
+    <div class="stat"><b id="sGuests">0</b><small>besti RSVP</small></div>
+    <div class="stat"><b id="sDishes">0</b><small>bawaan</small></div>
+    <div class="stat"><b id="sPortions">0</b><small>perkiraan porsi</small></div>
+    <div class="needs" id="needs"></div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="pot-track" aria-hidden="false">
+    <div class="pot" id="pot" role="button" tabindex="0" aria-label="Klik panci untuk tips potluck">
+      <div class="flip">
+        <svg viewBox="0 0 100 100" class="boil">
+          <g class="steam" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"><path d="M38 20q-6-8 0-16"/><path d="M52 18q-6-8 0-16"/><path d="M66 20q-6-8 0-16"/></g>
+          <g class="lid"><ellipse cx="52" cy="40" rx="34" ry="7" fill="#f37d44" stroke="#3a3a3a" stroke-width="3"/><rect x="46" y="28" width="12" height="8" rx="3" fill="#3a3a3a"/></g>
+          <path d="M18 44h68v22q0 12-12 12H30q-12 0-12-12z" fill="#ea6083" stroke="#3a3a3a" stroke-width="3"/>
+          <path d="M18 50h-8M86 50h8" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="40" cy="58" r="3.5" fill="#3a3a3a"/><circle cx="62" cy="58" r="3.5" fill="#3a3a3a"/>
+          <path d="M45 66q6 5 12 0" stroke="#3a3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path class="legL" d="M38 78v14h-6" stroke="#3a3a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path class="legR" d="M64 78v14h6" stroke="#3a3a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="bubble" id="bubble"></div>
+  </div>
+  <h3 class="sub boil">Di 2027, aku mau jadi…</h3>
+  <div class="wishes" id="wishes"></div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section class="blk" id="aturan">
+  <div class="kicker">kue keberuntungan potluck</div>
+  <h2 class="boil">Hukum Per-Potluck-an</h2>
+  <p class="lede">Delapan kue keberuntungan, delapan aturan. Klik untuk membelah. Semua wajib dipatuhi, kecuali yang nomor 7: itu justru wajib dirayakan.</p>
+  <div class="rules" id="rules"></div>
+</section>
+
+<!-- ============ JEOPARDY ============ -->
+<section class="blk" id="jeopardy">
+  <div class="inner">
+    <div class="kicker" style="color:var(--yellow)">khusus yang datang</div>
+    <h2 class="boil">Jeopardy!</h2>
+    <div class="vault" id="vault">
+      <svg class="lock" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="shackle" d="M30 46V32a20 20 0 0 1 40 0v14" fill="none" stroke="#111" stroke-width="9"/>
+        <rect x="18" y="44" width="64" height="48" rx="10" fill="#f4bf36" stroke="#111" stroke-width="5"/>
+        <circle cx="50" cy="64" r="7" fill="#111"/><rect x="47" y="66" width="6" height="14" rx="2" fill="#111"/>
+      </svg>
+      <p><b>Game terkunci.</b> Password-nya dibisikin host pas hari-H.</p>
+      <form id="vaultForm">
+        <label class="sr" for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="off" placeholder="••••••••">
+        <button class="btn" type="submit" style="padding:10px 16px;font-size:16px">Buka</button>
+      </form>
+      <div class="err" id="vaultErr" role="status"></div>
+    </div>
+
+    <div class="game" id="game">
+      <div class="marquee">
+        <div class="marquee-bulbs" id="bulbs"></div>
+        <h3>2026 WAS LAST WEEK!</h3>
+        <div class="sub">the first hangout edition</div>
+      </div>
+      <div class="jboard" id="jboard"></div>
+      <div class="teams" id="teams"></div>
+      <div class="game-tools">
+        <button type="button" id="addTeam">+ Tambah tim</button>
+        <button type="button" id="soundBtn" class="ghost">🔊 Suara: on</button>
+        <button type="button" id="resetBoard" class="ghost">↺ Reset papan</button>
+        <button type="button" id="resetAll" class="ghost">⟲ Game baru</button>
+        <button type="button" id="lockAgain" class="ghost">🔒 Kunci lagi</button>
+      </div>
+      <p class="kbd">Klik kotak angka untuk buka soal · <kbd>Spasi</kbd> tunjukkan jawaban · <kbd>Esc</kbd> tutup · klik kotak abu-abu untuk buka lagi</p>
+    </div>
+  </div>
+</section>
+
+<div class="clue" id="clue" role="dialog" aria-modal="true" aria-labelledby="clueQ">
+  <div class="card">
+    <div class="hd"><span id="clueCat"></span><span class="pts" id="cluePts"></span><button class="x" id="clueX" aria-label="Tutup">✕</button></div>
+    <div class="q" id="clueQ"></div>
+    <button class="reveal" id="clueReveal" type="button">Tunjukkan jawaban</button>
+    <div class="a" id="clueA">
+      <div class="lbl">jawabannya adalah…</div>
+      <div class="ans" id="clueAns"></div>
+      <div class="award" id="award"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="s boil">see you on the 2nd, besti</span>
+  ✶ The First Hangout 2027 ✶
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONFIG — tempel Web app URL dari Google Apps Script di sini
+   (lihat Code.gs). Kosong = mode demo (data hanya di browser).
+   ========================================================= */
+const CONFIG = {
+  SCRIPT_URL: "",
+  EVENT_START: "2027-01-02T16:00:00+07:00"
+};
+
+const COLORS = ["#876088","#8dd3e6","#c3cf1b","#f37d44","#f4bf36","#ea6083"];
+const CATS = [
+  {id:"Makanan Berat", emo:"🍛", c:"#f37d44"},
+  {id:"Camilan",       emo:"🥟", c:"#f4bf36"},
+  {id:"Dessert",       emo:"🍰", c:"#ea6083"},
+  {id:"Minuman",       emo:"🧃", c:"#8dd3e6"},
+  {id:"Perlengkapan",  emo:"🍽️", c:"#c3cf1b"}
+];
+const DEFAULT_RUNDOWN = [
+  {time:"16.00", title:"Datang & peluk-peluk", desc:"Taruh potluck-mu di meja, tulis label namanya."},
+  {time:"16.30", title:"Meja potluck dibuka", desc:"Makan pelan-pelan, ngobrol kencang-kencang."},
+  {time:"17.30", title:"RSVP reveal: mau jadi apa di 2027?", desc:"Satu-satu cerita, yang lain wajib tepuk tangan."},
+  {time:"18.30", title:"Jeopardy: 2026 WAS LAST WEEK!", desc:"Bagi tim, siapkan otak yang tersisa dari 2026."},
+  {time:"19.30", title:"Foto bareng & dessert ronde dua", desc:""},
+  {time:"20.30", title:"Beres-beres & bungkus sisa", desc:"Bawa pulang wadahmu sendiri ya."}
+];
+const RULES = [
+  {t:"Rumus Porsi", h:"Masak buat lima.", p:"Bawa porsi untuk ±5 orang. Kalau ragu, lebihin. Belum pernah ada yang dimarahin karena kebanyakan bakwan.", l:"angka keberuntungan: 5"},
+  {t:"Cek Papan Dulu", h:"Lihat, baru belanja.", p:"Intip Meja Potluck di atas sebelum ke supermarket. Lima es teh dan nol nasi itu bukan pesta, itu tragedi.", l:"warna keberuntungan: biru papan"},
+  {t:"Siap Saji", h:"Datang udah jadi.", p:"Sudah dipotong, dipanaskan, lengkap dengan sendok saji. Dapur Rea itu dapur, bukan food court.", l:"benda keberuntungan: sendok saji"},
+  {t:"Label Jujur", h:"Tulis isinya.", p:"Nama makanan + peringatan: pedas, kacang, seafood, babi, susu. Perut temanmu bukan tempat main tebak-tebakan.", l:"kata keberuntungan: ‘alergen’"},
+  {t:"Wadah Pulang", h:"Datang bareng, pulang bareng.", p:"Kasih nama di wadahmu dan bawa pulang lagi. Tupperware yatim piatu nggak akan diadopsi.", l:"hari keberuntungan: hari pulang"},
+  {t:"Suhu Sakral", h:"Panas tetap panas, dingin tetap dingin.", p:"Bawa cooler bag atau termos kalau perlu. Es krim cair dan rendang dingin itu musuh bersama.", l:"suhu keberuntungan: pas"},
+  {t:"Beli Itu Sah", h:"Nggak masak? Aman.", p:"Beli jadi juga valid. Pindahkan ke piring cantik dan akui dengan bangga. Kejujuran itu bumbu terbaik.", l:"bonus: dirayakan, bukan dihakimi"},
+  {t:"Pembagian Sisa", h:"Bungkus bareng.", p:"Bawa satu wadah kosong. Sisa dibagi rata, cuci piring juga dibagi rata. Yang terakhir makan bukan berarti satu-satunya yang cuci.", l:"keberuntungan: bawa pulang lauk"}
+];
+const POT_TIPS = RULES.map(r => r.h + " " + r.p.split(". ")[0] + ".");
+
+/* ---------- helpers ---------- */
+function safeStore(name){try{const s=window[name];s.setItem("_t","1");s.removeItem("_t");return s}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}}
+const LS=safeStore("localStorage"), SS=safeStore("sessionStorage");
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function starSVG(color, n=8, R=50, r=27){
+  const pts=[]; for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2, rr=i%2?r:R; pts.push((50+rr*Math.cos(a)).toFixed(1)+","+(50+rr*Math.sin(a)).toFixed(1));}
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${pts.join(" ")}" fill="${color}"/></svg>`;
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2600)}
+function burst(x,y,count=8){
+  if(reduceMotion) return;
+  for(let i=0;i<count;i++){
+    const d=document.createElement("div"); d.className="burst";
+    const a=(Math.PI*2*i/count)+Math.random()*.4, dist=50+Math.random()*50;
+    d.style.left=x+"px"; d.style.top=y+"px";
+    d.style.setProperty("--dx",Math.cos(a)*dist+"px"); d.style.setProperty("--dy",Math.sin(a)*dist+"px");
+    d.innerHTML=starSVG(COLORS[(Math.random()*COLORS.length)|0]);
+    document.body.appendChild(d); setTimeout(()=>d.remove(),700);
+  }
+}
+function confetti(n=70){
+  if(reduceMotion) return;
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.setProperty("--t",(1.6+Math.random()*1.6)+"s");
+    c.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+    c.style.animationDelay=(Math.random()*.5)+"s";
+    c.innerHTML=starSVG(COLORS[i%COLORS.length]);
+    document.body.appendChild(c); setTimeout(()=>c.remove(),4000);
+  }
+}
+
+/* ---------- hero stars (positions follow the printed invite) ---------- */
+const HERO_STARS = [
+  [3,4,21,"#876088"],[49,7,20,"#8dd3e6"],[76,15,8,"#c3cf1b"],[32,20,12,"#f37d44"],
+  [75,24,21,"#f4bf36"],[24,37,8,"#ea6083"],[17,55,12,"#8dd3e6"],[8,67,15,"#c3cf1b"],
+  [27,72,21,"#f37d44"],[59,71,12,"#f4bf36"],[79,67,12,"#876088"],[75,78,15,"#ea6083"]
+];
+const starLayer=$("#stars");
+HERO_STARS.forEach(([x,y,s,c],i)=>{
+  const el=document.createElement("div"); el.className="star";
+  el.style.left=x+"%"; el.style.top=y+"%";
+  el.style.setProperty("--s",`clamp(${s*2.2}px, ${s*.95}vw, ${s*9}px)`);
+  el.style.setProperty("--spd",(5+i%4*2)+"s");
+  el.style.setProperty("--dir",i%2?"-360deg":"360deg");
+  el.dataset.depth=(s/7).toFixed(2);
+  el.innerHTML=`<div class="wrap boil">${starSVG(c)}</div>`;
+  el.addEventListener("click",e=>{e.stopPropagation();el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");burst(e.clientX,e.clientY,10)});
+  starLayer.appendChild(el);
+});
+// stepped parallax: snaps to 10px increments so it feels hand-moved
+const hero=$(".hero");
+hero.addEventListener("mousemove",e=>{
+  if(reduceMotion) return;
+  const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
+  starLayer.querySelectorAll(".star").forEach(s=>{
+    const d=+s.dataset.depth*24;
+    s.style.translate=`${Math.round(dx*d/10)*10}px ${Math.round(dy*d/10)*10}px`;
+  });
+});
+document.addEventListener("click",e=>{ if(e.target.closest("button,a,input,textarea,label,.tile,.rule,.clue,.pot")) return; burst(e.clientX,e.clientY,6)});
+document.querySelectorAll("#y2027 span").forEach(s=>s.addEventListener("click",e=>{s.classList.remove("hop");void s.offsetWidth;s.classList.add("hop");burst(e.clientX,e.clientY,8)}));
+
+/* ---------- countdown ---------- */
+const cdEl=$("#countdown"); const target=new Date(CONFIG.EVENT_START).getTime();
+cdEl.innerHTML=["hari","jam","menit","detik"].map(u=>`<div class="cd"><b data-u="${u}">0</b><small>${u}</small></div>`).join("");
+function tickCD(){
+  let ms=Math.max(0,target-Date.now());
+  const v={hari:Math.floor(ms/864e5),jam:Math.floor(ms/36e5)%24,menit:Math.floor(ms/6e4)%60,detik:Math.floor(ms/1e3)%60};
+  cdEl.querySelectorAll("b").forEach(b=>{const n=String(v[b.dataset.u]).padStart(2,"0"); if(b.textContent!==n){b.textContent=n;b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}});
+  if(ms===0) cdEl.innerHTML=`<div class="cd" style="padding:10px 18px"><b>IT'S HANGOUT TIME!</b></div>`, clearInterval(tickCD._i);
+}
+tickCD(); tickCD._i=setInterval(tickCD,1000);
+
+/* ---------- data layer (Google Sheet via Apps Script, else localStorage) ---------- */
+const LS_KEY="fh27-demo-rsvps", ME_KEY="fh27-me";
+let STATE={rsvps:[], rundown:DEFAULT_RUNDOWN};
+const isDemo=!CONFIG.SCRIPT_URL;
+if(isDemo) $("#demoNote").classList.add("on");
+
+async function loadData(){
+  if(isDemo){ STATE.rsvps=JSON.parse(LS.getItem(LS_KEY)||"[]"); renderAll(); return; }
+  try{
+    const r=await fetch(CONFIG.SCRIPT_URL,{cache:"no-store"}); const d=await r.json();
+    if(d.ok){ STATE.rsvps=d.rsvps||[]; if(d.rundown&&d.rundown.length) STATE.rundown=d.rundown; }
+  }catch(err){ console.warn(err); toast("Gagal memuat data spreadsheet. Coba refresh."); }
+  renderAll();
+}
+async function saveRSVP(rec){
+  if(isDemo){
+    const list=JSON.parse(LS.getItem(LS_KEY)||"[]");
+    const i=list.findIndex(x=>x.name.trim().toLowerCase()===rec.name.trim().toLowerCase());
+    const updated=i>=0; if(updated) list[i]=rec; else list.push(rec);
+    LS.setItem(LS_KEY,JSON.stringify(list)); STATE.rsvps=list; return {ok:true,updated};
+  }
+  // text/plain body = "simple" request, so no CORS preflight to Apps Script
+  const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(rec),headers:{"Content-Type":"text/plain;charset=utf-8"}});
+  const d=await r.json(); if(!d.ok) throw new Error(d.error||"Gagal");
+  STATE.rsvps=d.rsvps||STATE.rsvps; if(d.rundown&&d.rundown.length) STATE.rundown=d.rundown;
+  return d;
+}
+
+/* ---------- RSVP form ---------- */
+$("#catChips").innerHTML=CATS.map((c,i)=>`<label style="--c:${c.c}"><input type="radio" name="category" value="${c.id}" ${i===0?"required":""}><span>${c.emo} ${c.id}</span></label>`).join("");
+const form=$("#rsvpForm");
+function updateTicket(rec, stamped){
+  const t=$("#ticket"); t.classList.toggle("empty",!rec.name);
+  $("#tName").textContent=rec.name||"nama kamu";
+  $("#tItem").textContent=rec.item?`${rec.item}${rec.category?" ("+rec.category+")":""}`:"…";
+  $("#tWish").textContent=rec.wish||"…";
+  const st=$("#stamp"); st.classList.remove("on"); if(stamped){void st.offsetWidth; st.classList.add("on")}
+}
+function formRec(){
+  const f=new FormData(form);
+  return {name:(f.get("name")||"").trim(),wish:(f.get("wish")||"").trim(),category:f.get("category")||"",item:(f.get("item")||"").trim(),portions:f.get("portions")||"",note:(f.get("note")||"").trim()};
+}
+form.addEventListener("input",()=>{ const r=formRec(); updateTicket(r,false); checkDupe(r); });
+function checkDupe(r){
+  const box=$("#dupe"); const it=r.item.toLowerCase();
+  if(it.length<3){box.classList.remove("on");return}
+  const words=it.split(/\s+/).filter(w=>w.length>2);
+  const hit=STATE.rsvps.find(x=>x.name.toLowerCase()!==r.name.toLowerCase() && x.item && words.some(w=>x.item.toLowerCase().includes(w)));
+  if(hit){box.innerHTML=`👀 <b>${esc(hit.name)}</b> udah bawa “${esc(hit.item)}”. Mau ganti, atau sengaja dobel?`;box.classList.add("on")} else box.classList.remove("on");
+}
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const rec=formRec(); if(!rec.name) return;
+  const btn=$("#submitBtn"), msg=$("#formMsg"); btn.disabled=true; btn.textContent="Mengirim…"; msg.textContent="";
+  try{
+    const d=await saveRSVP(rec);
+    LS.setItem(ME_KEY,JSON.stringify(rec));
+    updateTicket(rec,true); confetti(); renderAll();
+    msg.textContent=d.updated?`RSVP ${rec.name} sudah diperbarui ✶`:`Yay! Sampai ketemu, ${rec.name} ✶`;
+    showWelcome(rec);
+  }catch(err){ msg.textContent="Waduh, gagal kirim. Coba lagi ya. ("+err.message+")"; }
+  btn.disabled=false; btn.textContent="Kirim RSVP ✶";
+});
+function showWelcome(rec){const w=$("#welcomeBack"); w.textContent=`Halo lagi, ${rec.name}! Mau ubah jawaban? Edit lalu kirim ulang.`; w.classList.add("on")}
+(function prefill(){
+  const me=JSON.parse(LS.getItem(ME_KEY)||"null"); if(!me) return;
+  form.name.value=me.name; form.wish.value=me.wish||""; form.item.value=me.item||""; form.portions.value=me.portions||""; form.note.value=me.note||"";
+  const r=form.querySelector(`input[name=category][value="${CSS.escape(me.category||"")}"]`); if(r) r.checked=true;
+  updateTicket(me,true); showWelcome(me);
+})();
+
+/* ---------- rundown ---------- */
+function toMin(t){const m=String(t).match(/(\d{1,2})[.:](\d{2})/); return m? +m[1]*60+ +m[2] : null}
+function renderRundown(){
+  const now=new Date(), onDay=Math.abs(now-new Date(CONFIG.EVENT_START))<864e5, nowMin=now.getHours()*60+now.getMinutes();
+  const items=STATE.rundown; let cur=-1;
+  if(onDay) items.forEach((it,i)=>{const m=toMin(it.time); if(m!==null&&m<=nowMin) cur=i});
+  $("#timeline").innerHTML=items.map((it,i)=>`<li class="${i===cur?"now":""}" style="--c:${COLORS[i%COLORS.length]}">
+    <div class="tm">${esc(it.time)}</div><div class="dot">${starSVG(COLORS[i%COLORS.length])}</div>
+    <div class="ev"><b>${esc(it.title)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}</div></li>`).join("");
+}
+
+/* ---------- potluck board + wishes ---------- */
+function renderBoard(){
+  const rs=STATE.rsvps;
+  const groups=Object.fromEntries(CATS.map(c=>[c.id,[]]));
+  rs.forEach(r=>{ if(!r.item) return; (groups[r.category]||(groups[r.category]=[])).push(r) });
+  $("#board").innerHTML=Object.keys(groups).map(k=>{
+    const c=CATS.find(x=>x.id===k)||{emo:"✶",c:"#ddd"}; const list=groups[k];
+    return `<div class="col" style="--c:${c.c}"><h3><span>${c.emo} ${esc(k)}</span><span class="n">${list.length}</span></h3>
+      ${list.length?list.map((r,i)=>`<div class="plate" style="animation-delay:${i*.08}s">${r.portions?`<span class="por">×${esc(r.portions)}</span>`:""}<b>${esc(r.item)}</b><small>dari ${esc(r.name)}</small></div>`).join("")
+      :`<div class="empty">belum ada…<br>jadilah pahlawannya</div>`}</div>`;
+  }).join("");
+  const portions=rs.reduce((a,r)=>a+(parseInt(r.portions)||0),0);
+  $("#sGuests").textContent=rs.length; $("#sDishes").textContent=rs.filter(r=>r.item).length; $("#sPortions").textContent=portions;
+  const missing=CATS.filter(c=>c.id!=="Perlengkapan"&&!groups[c.id].length).map(c=>c.id.toLowerCase());
+  const n=$("#needs");
+  if(rs.length&&missing.length){n.textContent="Meja masih butuh: "+missing.join(", ")+"!"; n.classList.add("on")} else n.classList.remove("on");
+  const ws=rs.filter(r=>r.wish);
+  $("#wishes").innerHTML=ws.length?ws.map((r,i)=>`<div class="wish" style="--c:${COLORS[i%COLORS.length]};--r:${((i*37)%9)-4}deg"><q>${esc(r.wish)}</q><small>— ${esc(r.name)}</small></div>`).join("")
+    :`<p style="color:#888">Belum ada yang jawab. Jadi yang pertama di atas ↑</p>`;
+}
+function renderAll(){ renderRundown(); renderBoard(); checkDupe(formRec()); }
+
+/* walking pot */
+const pot=$("#pot"), bubble=$("#bubble"); let tipI=0;
+function potTalk(){
+  pot.classList.add("open"); bubble.textContent=POT_TIPS[tipI++%POT_TIPS.length];
+  const pr=pot.getBoundingClientRect(), tr=pot.parentElement.getBoundingClientRect();
+  bubble.style.left=Math.min(Math.max(0,pr.left-tr.left-60),tr.width-240)+"px";
+  bubble.classList.remove("on"); void bubble.offsetWidth; bubble.classList.add("on");
+  pot.style.animationPlayState="paused"; pot.querySelector(".flip").style.animationPlayState="paused";
+  clearTimeout(potTalk._t); potTalk._t=setTimeout(()=>{pot.classList.remove("open");bubble.classList.remove("on");pot.style.animationPlayState="";pot.querySelector(".flip").style.animationPlayState=""},3800);
+}
+pot.addEventListener("click",potTalk); pot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();potTalk()}});
+
+/* ---------- rules ---------- */
+$("#rules").innerHTML=RULES.map((r,i)=>`<button type="button" class="rule" style="--c:${COLORS[i%COLORS.length]}" aria-label="Aturan ${i+1}: ${esc(r.t)}">
+  <div class="in"><div class="f"><div class="num boil">${i+1}</div><div class="t">${esc(r.t)}</div><div class="tap">klik untuk membelah</div></div>
+  <div class="b"><b>${esc(r.h)}</b><p>${esc(r.p)}</p><div class="lucky">🥠 ${esc(r.l)}</div></div></div></button>`).join("");
+document.querySelectorAll(".rule").forEach(b=>b.addEventListener("click",e=>{b.classList.toggle("flip"); if(b.classList.contains("flip")) burst(e.clientX,e.clientY,5)}));
+
+/* =========================================================
+   JEOPARDY — questions are XOR-encrypted with the password,
+   so they don't show up in "view source".
+   ========================================================= */
+const JBLOB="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";
+const JKEY="fh27-jkey", JSTATE="fh27-jeopardy";
+let J=null, JS=null, curClue=null, sound=true;
+
+function decrypt(pw){
+  try{
+    const raw=atob(JBLOB), k=new TextEncoder().encode(pw), out=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i)^k[i%k.length];
+    const txt=new TextDecoder("utf-8",{fatal:true}).decode(out);
+    const d=JSON.parse(txt); return d.v==="ok"?d:null;
+  }catch(e){return null}
+}
+let actx=null;
+function beep(type){
+  if(!sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const seq={open:[[523,.08],[659,.08],[784,.14]],reveal:[[784,.1],[1047,.22]],yes:[[659,.08],[880,.08],[1175,.2]],no:[[220,.18],[185,.3]],unlock:[[392,.07],[523,.07],[659,.07],[784,.07],[1047,.25]],wrong:[[160,.25]]}[type]||[];
+    let t=actx.currentTime;
+    seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==="no"||type==="wrong"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d);t+=d*.9});
+  }catch(e){}
+}
+function loadJS(){
+  JS=JSON.parse(LS.getItem(JSTATE)||"null")||{teams:[{name:"Tim Bintang Ungu",score:0},{name:"Tim Bintang Kuning",score:0}],used:{}};
+}
+function saveJS(){LS.setItem(JSTATE,JSON.stringify(JS))}
+
+function unlock(pw, silent){
+  const d=decrypt(pw); const v=$("#vault");
+  if(!d){
+    if(!silent){ v.classList.remove("shake");void v.offsetWidth;v.classList.add("shake");
+      $("#vaultErr").textContent=["Salah! Tanya host-nya 🙃","Bukan itu, besti.","Nope. Coba lagi.","Ditolak dengan sopan."][Math.random()*4|0]; beep("wrong"); }
+    return false;
+  }
+  J=d; SS.setItem(JKEY,pw); loadJS();
+  if(silent){ v.style.display="none"; $("#game").classList.add("on"); renderGame(); return true; }
+  v.classList.add("unlocking"); beep("unlock");
+  setTimeout(()=>{v.style.display="none";$("#game").classList.add("on");renderGame();confetti(90)},550);
+  return true;
+}
+$("#vaultForm").addEventListener("submit",e=>{e.preventDefault(); unlock($("#pw").value.trim().toLowerCase())});
+$("#lockAgain").addEventListener("click",()=>{SS.removeItem(JKEY);J=null;$("#game").classList.remove("on");const v=$("#vault");v.style.display="";v.classList.remove("unlocking");$("#pw").value="";$("#vaultErr").textContent=""});
+
+// marquee bulbs around the sign
+(function(){const b=$("#bulbs");let h="";const n=22;for(let i=0;i<n;i++){const p=i/n;h+=`<i style="left:calc(${p*100}% - 6px);top:-4px;animation-delay:-${(i%2)*.3}s"></i><i style="left:calc(${p*100}% - 6px);bottom:-4px"></i>`}for(let i=1;i<5;i++){h+=`<i style="top:calc(${i*20}% - 6px);left:-4px"></i><i style="top:calc(${i*20}% - 6px);right:-4px"></i>`}b.innerHTML=h})();
+
+function renderGame(){
+  const b=$("#jboard"); let h="";
+  J.cats.forEach((c,ci)=>h+=`<div class="jcat" style="--c:${COLORS[ci%COLORS.length]};--r:${(ci%2?1:-1)*1.2}deg">${esc(c.name)}</div>`);
+  for(let r=0;r<5;r++) J.cats.forEach((c,ci)=>{const k=ci+"-"+r, used=JS.used[k];
+    h+=`<button type="button" class="tile ${used?"used":""}" data-c="${ci}" data-r="${r}" style="--c:${COLORS[(ci+r)%COLORS.length]}" aria-label="${esc(c.name)} untuk ${(r+1)*100}${used?" (sudah dibuka)":""}"><span>${(r+1)*100}</span></button>`});
+  b.innerHTML=h;
+  renderTeams();
+}
+function renderTeams(bumpIdx){
+  $("#teams").innerHTML=JS.teams.map((t,i)=>`<div class="team" style="--c:${COLORS[i%COLORS.length]}">
+    <input value="${esc(t.name)}" data-i="${i}" aria-label="Nama tim ${i+1}">
+    <div class="score ${t.score<0?"neg":""} ${bumpIdx===i?"bump":""}">${t.score}</div>
+    <div class="ctr"><button type="button" data-i="${i}" data-d="-100" aria-label="Kurangi 100">−</button><button type="button" data-i="${i}" data-d="100" aria-label="Tambah 100">+</button></div>
+    ${JS.teams.length>1?`<button type="button" class="del" data-del="${i}">hapus tim</button>`:""}</div>`).join("");
+}
+$("#teams").addEventListener("input",e=>{if(e.target.dataset.i!==undefined){JS.teams[e.target.dataset.i].name=e.target.value;saveJS()}});
+$("#teams").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.del!==undefined){ if(confirm("Hapus tim ini?")){JS.teams.splice(+b.dataset.del,1);saveJS();renderTeams()} return }
+  const i=+b.dataset.i; JS.teams[i].score+= +b.dataset.d; saveJS(); renderTeams(i); beep(+b.dataset.d>0?"yes":"no");
+});
+$("#addTeam").addEventListener("click",()=>{JS.teams.push({name:"Tim "+(JS.teams.length+1),score:0});saveJS();renderTeams()});
+$("#soundBtn").addEventListener("click",e=>{sound=!sound;e.target.textContent="🔊 Suara: "+(sound?"on":"off")});
+$("#resetBoard").addEventListener("click",()=>{if(confirm("Buka lagi semua soal? (skor tetap)")){JS.used={};saveJS();renderGame()}});
+$("#resetAll").addEventListener("click",()=>{if(confirm("Mulai game baru? Skor & papan di-reset.")){JS.used={};JS.teams.forEach(t=>t.score=0);saveJS();renderGame()}});
+
+$("#jboard").addEventListener("click",e=>{
+  const t=e.target.closest(".tile"); if(!t) return;
+  openClue(+t.dataset.c,+t.dataset.r);
+});
+function openClue(ci,r){
+  const c=J.cats[ci], [q,a]=c.clues[r], pts=(r+1)*100;
+  curClue={ci,r,pts,awarded:{}};
+  $("#clueCat").textContent=c.name; $("#cluePts").textContent=pts; $("#clueQ").textContent=q; $("#clueAns").textContent=a;
+  $("#clueA").classList.remove("on"); $("#clueReveal").style.display="";
+  $("#award").innerHTML=JS.teams.map((t,i)=>`<div class="tm" data-i="${i}"><div>${esc(t.name)}</div><button type="button" class="yes" data-i="${i}" data-s="1">✓ +${pts}</button><button type="button" class="no" data-i="${i}" data-s="-1">✗ −${pts}</button></div>`).join("");
+  const m=$("#clue"); m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
+  JS.used[ci+"-"+r]=true; saveJS();
+  beep("open"); $("#clueReveal").focus();
+}
+function revealClue(){ if(!curClue) return; $("#clueA").classList.add("on"); $("#clueReveal").style.display="none"; beep("reveal"); }
+function closeClue(){ $("#clue").classList.remove("on"); if(curClue){ const {ci,r}=curClue; curClue=null; renderGame(); const t=$(`.tile[data-c="${ci}"][data-r="${r}"]`); t&&t.focus(); } }
+$("#clueReveal").addEventListener("click",revealClue);
+$("#clueX").addEventListener("click",closeClue);
+$("#clue").addEventListener("click",e=>{if(e.target.id==="clue") closeClue()});
+$("#award").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!curClue) return;
+  const i=+b.dataset.i, s=+b.dataset.s; if(curClue.awarded[i]) return;
+  curClue.awarded[i]=s; JS.teams[i].score+=s*curClue.pts; saveJS(); renderTeams(i);
+  b.closest(".tm").classList.add("done"); beep(s>0?"yes":"no");
+  if(s>0){const rc=b.getBoundingClientRect(); burst(rc.left+rc.width/2,rc.top,12)}
+});
+document.addEventListener("keydown",e=>{
+  if(!$("#clue").classList.contains("on")) return;
+  if(e.key==="Escape"){e.preventDefault();closeClue()}
+  else if(e.key===" "&&!e.target.closest("button.yes,button.no,button.x")){e.preventDefault();revealClue()}
+});
+
+/* boot */
+const savedKey=SS.getItem(JKEY); if(savedKey) unlock(savedKey,true);
+loadData();
+</script>
+</body>
+</html>
