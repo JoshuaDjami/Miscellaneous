@@ -491,7 +491,7 @@ footer .s{font-family:var(--script);font-size:40px;display:block}
    (lihat Code.gs). Kosong = mode demo (data hanya di browser).
    ========================================================= */
 const CONFIG = {
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwNh83DdLyJI3Y3bL6xWVERnkeQSxkSM-s7R4Iq6DSNtnwVNzOEYjiaJWbkc3pWT7I-/exec",
   EVENT_START: "2027-01-02T16:00:00+07:00"
 };
 
@@ -610,9 +610,31 @@ async function loadData(){
   if(isDemo){ STATE.rsvps=JSON.parse(LS.getItem(LS_KEY)||"[]"); renderAll(); return; }
   try{
     const r=await fetch(CONFIG.SCRIPT_URL,{cache:"no-store"}); const d=await r.json();
-    if(d.ok){ STATE.rsvps=d.rsvps||[]; if(d.rundown&&d.rundown.length) STATE.rundown=d.rundown; }
+    if(d.ok){ STATE.rsvps=d.rsvps||[]; applyRundown(d); }
   }catch(err){ console.warn(err); toast("Gagal memuat data spreadsheet. Coba refresh."); }
   renderAll();
+}
+
+/* Map the sheet's Rundown tab by its header names, whatever the column order. */
+function applyRundown(d){
+  const t=d.rundownTable;
+  if(!t||t.length<2) return; // older script version: keep the built-in rundown
+  const H=t[0].map(h=>String(h).toLowerCase());
+  const find=re=>H.findIndex(h=>re.test(h));
+  let start=find(/mulai|start|dari|jam|waktu|time|pukul/), end=find(/selesai|end|sampai|hingga|until/);
+  if(end===start) end=-1;
+  const dur=find(/durasi|duration|lama/);
+  let title=find(/acara|kegiatan|aktivitas|activity|agenda|event|sesi|judul|title|nama/);
+  let desc=find(/ket|desc|catatan|note|detail|pic|info/);
+  const used=new Set([start,end,dur,title,desc].filter(i=>i>=0));
+  if(title<0) title=H.findIndex((_,i)=>!used.has(i)); // first unclaimed column
+  if(title>=0) used.add(title);
+  if(desc<0) desc=H.findIndex((_,i)=>!used.has(i));
+  const rows=t.slice(1).map(r=>{
+    const s=start>=0?r[start]:"", e=end>=0?r[end]:"";
+    return {time:s&&e?`${s}–${e}`:(s||e), title:title>=0?r[title]:"", desc:desc>=0?r[desc]:""};
+  }).filter(x=>x.time||x.title);
+  if(rows.length) STATE.rundown=rows;
 }
 async function saveRSVP(rec){
   if(isDemo){
@@ -624,7 +646,7 @@ async function saveRSVP(rec){
   // text/plain body = "simple" request, so no CORS preflight to Apps Script
   const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(rec),headers:{"Content-Type":"text/plain;charset=utf-8"}});
   const d=await r.json(); if(!d.ok) throw new Error(d.error||"Gagal");
-  STATE.rsvps=d.rsvps||STATE.rsvps; if(d.rundown&&d.rundown.length) STATE.rundown=d.rundown;
+  STATE.rsvps=d.rsvps||STATE.rsvps; applyRundown(d);
   return d;
 }
 
@@ -679,7 +701,7 @@ function renderRundown(){
   if(onDay) items.forEach((it,i)=>{const m=toMin(it.time); if(m!==null&&m<=nowMin) cur=i});
   $("#timeline").innerHTML=items.map((it,i)=>`<li class="${i===cur?"now":""}" style="--c:${COLORS[i%COLORS.length]}">
     <div class="tm">${esc(it.time)}</div><div class="dot">${starSVG(COLORS[i%COLORS.length])}</div>
-    <div class="ev"><b>${esc(it.title)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}</div></li>`).join("");
+    <div class="ev"><b>${esc(it.title||"✶")}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}</div></li>`).join("");
 }
 
 /* ---------- potluck board + wishes ---------- */
