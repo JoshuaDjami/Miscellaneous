@@ -81,7 +81,7 @@ This document explains what personal data the invitation page collects, why, how
 - **Ownership of RSVPs:** each browser generates a random 128-bit token. Only its SHA-256 hash is stored. An existing RSVP can only be updated or deleted with the matching token (`NAME_TAKEN` otherwise), which prevents guests from overwriting each other.
 - **Input validation:** lengths are capped; control characters stripped; category must be one of the known values; portions must be 1–99.
 - **Formula-injection protection:** values starting with `=`, `+`, `-` or `@` are stored as text so they cannot run as spreadsheet formulas.
-- **Abuse limits:** a hidden honeypot field silently drops bot submissions; the sheet accepts at most 300 RSVPs; a script lock prevents concurrent write conflicts.
+- **Abuse limits:** a hidden honeypot field silently drops bot submissions; the sheet accepts at most 100 RSVPs (updating an existing RSVP still works when full); a script lock prevents concurrent write conflicts.
 - **No error details leak:** clients get short error codes; details go to the Apps Script log.
 
 **Client side (`index.html`)**

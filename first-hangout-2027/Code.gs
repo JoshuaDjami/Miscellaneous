@@ -31,7 +31,7 @@ var RSVP_HEADERS = ['Timestamp', 'Nama', 'Mau jadi apa di 2027', 'Kategori', 'Ba
                     'Pesan (privat)', 'Persetujuan', 'Token hash (jangan diubah)'];
 var COL = { ts: 0, name: 1, wish: 2, category: 3, item: 4, portions: 5, note: 6, consent: 7, token: 8 };
 var CATEGORIES = ['Makanan Berat', 'Camilan', 'Dessert', 'Minuman', 'Perlengkapan'];
-var MAX_RSVPS = 300;
+var MAX_RSVPS = 100;
 var DEFAULT_RUNDOWN = [
   ['Mulai', 'Selesai', 'Acara', 'Keterangan'],
   ['16.00', '16.30', 'Datang & peluk-peluk', 'Taruh potluck-mu di meja, tulis label namanya.'],
