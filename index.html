@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>The First Hangout 2027 ✶ dear besti-besti</title>
 <meta name="description" content="Kamu diundang! Rayakan tahun baru bareng di The First Hangout 2027 — 2 Januari di Rea's.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +114,15 @@ form.card{background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padd
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn.alt{background:var(--yellow);color:var(--ink2)}
 .form-msg{margin-top:12px;font-weight:600;min-height:1.4em}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.consent{margin:4px 0 18px;font-size:14px;background:var(--cream);border:2px dashed var(--ink);border-radius:10px;padding:12px 14px}
+.consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pink)}
+.consent details{margin-top:8px}
+.consent summary{cursor:pointer;font-weight:700}
+.consent ul{margin:8px 0;padding-left:18px}
+.consent li{margin-bottom:4px}
+#deleteBtn{margin-left:8px;font-size:15px;padding:10px 14px}
 .welcome-back{background:var(--lime);border-radius:8px;padding:6px 12px;font-size:14px;margin-bottom:14px;display:none}
 .welcome-back.on{display:block}
 
@@ -328,7 +339,7 @@ footer .s{font-family:var(--script);font-size:40px;display:block}
 <section class="blk" id="rsvp">
   <div class="kicker">respond soon very please</div>
   <h2 class="boil">RSVP, besti!</h2>
-  <p class="lede">Isi nama kamu, jawab pertanyaan paling penting tahun ini, dan kasih tahu mau bawa apa ke meja potluck. Udah pernah isi? Isi lagi pakai nama yang sama untuk ganti jawabanmu.</p>
+  <p class="lede">Isi nama kamu, jawab pertanyaan paling penting tahun ini, dan kasih tahu mau bawa apa ke meja potluck. Udah pernah isi? Isi lagi dari perangkat yang sama untuk ganti atau hapus jawabanmu.</p>
   <div class="rsvp-grid">
     <form class="card" id="rsvpForm" autocomplete="on">
       <div class="welcome-back" id="welcomeBack"></div>
@@ -353,10 +364,28 @@ footer .s{font-family:var(--script);font-size:40px;display:block}
         <div class="dupe" id="dupe" role="status"></div>
       </div>
       <div class="field">
-        <label for="fNote">Pesan buat host <span class="hint">(opsional: alergi, datang telat, dll.)</span></label>
+        <label for="fNote">Pesan privat buat host <span class="hint">(opsional, hanya dibaca host: mis. alergi atau datang telat)</span></label>
         <textarea id="fNote" name="note" rows="2" maxlength="200"></textarea>
       </div>
+      <div class="hp" aria-hidden="true"><label for="fWebsite">Jangan diisi</label><input id="fWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="consent">
+        <label><input type="checkbox" id="fConsent" name="consent" required>
+        <span>Saya setuju nama, jawaban 2027, dan bawaan saya <b>ditampilkan ke tamu lain</b> di halaman ini, dan data RSVP saya disimpan host untuk mengatur acara.</span></label>
+        <details>
+          <summary>Data apa yang disimpan &amp; berapa lama?</summary>
+          <ul>
+            <li><b>Yang dikumpulkan:</b> nama, jawaban "mau jadi apa di 2027", kategori &amp; bawaan potluck, jumlah porsi, dan pesan privat (opsional).</li>
+            <li><b>Tujuannya:</b> hanya untuk mengatur acara The First Hangout 2027 dan pembagian potluck.</li>
+            <li><b>Siapa yang bisa lihat:</b> nama, jawaban 2027, dan bawaan bisa dilihat siapa pun yang punya link halaman ini. Pesan privat hanya dibaca host dan tidak pernah ditampilkan.</li>
+            <li><b>Di mana disimpan:</b> Google Sheets milik host (server Google bisa berada di luar Indonesia).</li>
+            <li><b>Berapa lama:</b> dihapus paling lambat <b>31 Januari 2027</b>.</li>
+            <li><b>Hak kamu:</b> ubah atau hapus RSVP-mu kapan saja dari perangkat ini, atau minta host lewat grup. Kalau kamu menulis info alergi, itu dipakai hanya untuk menyiapkan makanan yang aman.</li>
+          </ul>
+          <a href="https://github.com/JoshuaDjami/Miscellaneous/blob/main/first-hangout-2027/SECURITY.md" target="_blank" rel="noopener noreferrer">Kebijakan privasi &amp; keamanan lengkap ↗</a>
+        </details>
+      </div>
       <button class="btn" id="submitBtn" type="submit">Kirim RSVP ✶</button>
+      <button class="btn alt" id="deleteBtn" type="button" hidden>Hapus RSVP saya</button>
       <div class="form-msg" id="formMsg" role="status"></div>
     </form>
 
@@ -601,7 +630,16 @@ function tickCD(){
 tickCD(); tickCD._i=setInterval(tickCD,1000);
 
 /* ---------- data layer (Google Sheet via Apps Script, else localStorage) ---------- */
-const LS_KEY="fh27-demo-rsvps", ME_KEY="fh27-me";
+const LS_KEY="fh27-demo-rsvps", ME_KEY="fh27-me", TOKEN_KEY="fh27-token";
+// Random per-browser secret: only this device can edit or delete its own RSVP.
+function myToken(){
+  let t=LS.getItem(TOKEN_KEY);
+  if(!t){ t=(crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("")); LS.setItem(TOKEN_KEY,t); }
+  return t;
+}
+const ERRORS={NAME_TAKEN:"Nama ini sudah dipakai dari perangkat lain. Pakai nama yang sedikit beda (mis. tambah inisial), atau minta host mengubahnya.",
+  CONSENT_REQUIRED:"Centang kotak persetujuan dulu ya.",NAME_REQUIRED:"Nama wajib diisi.",FULL:"RSVP sudah penuh. Hubungi host.",
+  BAD_TOKEN:"Perangkat ini tidak bisa dikenali. Coba refresh halaman.",SERVER_ERROR:"Server sedang bermasalah. Coba lagi sebentar lagi."};
 let STATE={rsvps:[], rundown:DEFAULT_RUNDOWN};
 const isDemo=!CONFIG.SCRIPT_URL;
 if(isDemo) $("#demoNote").classList.add("on");
@@ -643,9 +681,12 @@ async function saveRSVP(rec){
     const updated=i>=0; if(updated) list[i]=rec; else list.push(rec);
     LS.setItem(LS_KEY,JSON.stringify(list)); STATE.rsvps=list; return {ok:true,updated};
   }
+  return postSheet(Object.assign({},rec,{token:myToken(),website:form.website.value}));
+}
+async function postSheet(body){
   // text/plain body = "simple" request, so no CORS preflight to Apps Script
-  const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(rec),headers:{"Content-Type":"text/plain;charset=utf-8"}});
-  const d=await r.json(); if(!d.ok) throw new Error(d.error||"Gagal");
+  const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(body),headers:{"Content-Type":"text/plain;charset=utf-8"}});
+  const d=await r.json(); if(!d.ok) throw new Error(ERRORS[d.error]||d.error||"Gagal");
   STATE.rsvps=d.rsvps||STATE.rsvps; applyRundown(d);
   return d;
 }
@@ -662,7 +703,7 @@ function updateTicket(rec, stamped){
 }
 function formRec(){
   const f=new FormData(form);
-  return {name:(f.get("name")||"").trim(),wish:(f.get("wish")||"").trim(),category:f.get("category")||"",item:(f.get("item")||"").trim(),portions:f.get("portions")||"",note:(f.get("note")||"").trim()};
+  return {name:(f.get("name")||"").trim(),wish:(f.get("wish")||"").trim(),category:f.get("category")||"",item:(f.get("item")||"").trim(),portions:f.get("portions")||"",note:(f.get("note")||"").trim(),consent:!!f.get("consent")};
 }
 form.addEventListener("input",()=>{ const r=formRec(); updateTicket(r,false); checkDupe(r); });
 function checkDupe(r){
@@ -682,13 +723,25 @@ form.addEventListener("submit",async e=>{
     updateTicket(rec,true); confetti(); renderAll();
     msg.textContent=d.updated?`RSVP ${rec.name} sudah diperbarui ✶`:`Yay! Sampai ketemu, ${rec.name} ✶`;
     showWelcome(rec);
-  }catch(err){ msg.textContent="Waduh, gagal kirim. Coba lagi ya. ("+err.message+")"; }
+  }catch(err){ msg.textContent="Waduh, gagal kirim. "+err.message; }
   btn.disabled=false; btn.textContent="Kirim RSVP ✶";
 });
-function showWelcome(rec){const w=$("#welcomeBack"); w.textContent=`Halo lagi, ${rec.name}! Mau ubah jawaban? Edit lalu kirim ulang.`; w.classList.add("on")}
+$("#deleteBtn").addEventListener("click",async()=>{
+  const me=JSON.parse(LS.getItem(ME_KEY)||"null"); if(!me) return;
+  if(!confirm(`Hapus RSVP atas nama ${me.name}? Nama, jawaban, bawaan, dan pesanmu akan dihapus dari spreadsheet.`)) return;
+  const msg=$("#formMsg");
+  try{
+    if(isDemo){ STATE.rsvps=STATE.rsvps.filter(x=>x.name.toLowerCase()!==me.name.toLowerCase()); LS.setItem(LS_KEY,JSON.stringify(STATE.rsvps)); }
+    else{ const d=await postSheet({action:"delete",name:me.name,token:myToken()}); STATE.rsvps=d.rsvps||[]; }
+    LS.removeItem(ME_KEY); form.reset(); updateTicket({},false);
+    $("#welcomeBack").classList.remove("on"); $("#deleteBtn").hidden=true;
+    renderAll(); msg.textContent="RSVP kamu sudah dihapus.";
+  }catch(err){ msg.textContent="Gagal menghapus. "+err.message; }
+});
+function showWelcome(rec){const w=$("#welcomeBack"); w.textContent=`Halo lagi, ${rec.name}! Mau ubah jawaban? Edit lalu kirim ulang.`; w.classList.add("on"); $("#deleteBtn").hidden=false}
 (function prefill(){
   const me=JSON.parse(LS.getItem(ME_KEY)||"null"); if(!me) return;
-  form.name.value=me.name; form.wish.value=me.wish||""; form.item.value=me.item||""; form.portions.value=me.portions||""; form.note.value=me.note||"";
+  form.name.value=me.name; form.wish.value=me.wish||""; form.item.value=me.item||""; form.portions.value=me.portions||""; form.note.value=me.note||""; form.consent.checked=!!me.consent;
   const r=form.querySelector(`input[name=category][value="${CSS.escape(me.category||"")}"]`); if(r) r.checked=true;
   updateTicket(me,true); showWelcome(me);
 })();
