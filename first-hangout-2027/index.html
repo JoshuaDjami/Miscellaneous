@@ -41,6 +41,11 @@ a{color:inherit}
 .star .wrap{width:100%;height:100%;transition:transform .12s steps(2)}
 .star:hover .wrap{transform:scale(1.18)}
 .star.pop .wrap{animation:pop .5s steps(4)}
+/* the cover's stars, continued down the page behind every section */
+body{position:relative}
+.bg-stars{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;pointer-events:none}
+.bg-stars .star{margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
+.bg-stars .star.faint{opacity:.3}
 @keyframes spin{to{transform:rotate(var(--dir,360deg))}}
 @keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(20deg)}50%{transform:scale(.6) rotate(-15deg)}75%{transform:scale(1.25)}100%{transform:scale(1)}}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;gap:20px}
@@ -359,13 +364,14 @@ h3.sub{font-family:var(--script);font-weight:400;font-size:52px;margin:50px 0 0}
 @keyframes fly{0%{transform:translate(0,0) scale(.4) rotate(0)}60%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(180deg);opacity:0}}
 .confetti{position:fixed;top:-20px;z-index:200;pointer-events:none;width:14px;height:14px;animation:fall var(--t) steps(14) forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(var(--rot));}}
-footer{text-align:center;padding:50px 20px 60px;font-family:var(--deco);font-size:18px}
+footer{position:relative;text-align:center;padding:50px 20px 60px;font-family:var(--deco);font-size:18px}
 footer .s{font-family:var(--script);font-size:40px;display:block}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink2);color:#fff;padding:10px 18px;border-radius:999px;z-index:300;font-weight:700;display:none}
 .toast.on{display:block;animation:pop .35s steps(3)}
 </style>
 </head>
 <body>
+<div class="bg-stars" id="bgStars" aria-hidden="true"></div>
 
 <!-- rough-edge filters used by the stop-motion "boil" effect -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -704,6 +710,26 @@ HERO_STARS.forEach(([x,y,s,c],i)=>{
 });
 // stepped parallax: snaps to 10px increments so it feels hand-moved
 const hero=$(".hero");
+// Background stars: seeded so they stay put between visits; mostly in the side margins so text stays readable.
+const bgStars=$("#bgStars"), seeded=n=>{const x=Math.sin(n*9301+49297)*233280; return x-Math.floor(x)};
+const BG_GAP=120;
+function drawBgStars(){
+  const top=hero.offsetHeight, H=Math.max(0,document.body.scrollHeight-top), n=Math.round(H/BG_GAP), narrow=innerWidth<700;
+  bgStars.style.top=top+"px"; bgStars.style.height=H+"px";
+  const key=n+"|"+narrow; if(bgStars.dataset.key===key) return; bgStars.dataset.key=key;
+  let h="";
+  for(let i=0;i<n;i++){
+    const r=seeded(i+1), r2=seeded(i+101), r3=seeded(i+201), mid=i%5===2;
+    const x=mid? 15+r*70 : (i%2? 100-(narrow?r*6:r*11) : (narrow?r*6:r*11));
+    const y=((i+.1+r2*.8)/n*100).toFixed(2), sz=Math.round((narrow? 20+r3*26 : 34+r3*58)*(mid?.75:1));
+    h+=`<div class="star${mid?" faint":""}" style="left:${x.toFixed(2)}%;top:${y}%;--s:${sz}px;--spd:${5+i%4*2}s;--dir:${i%2?"-360deg":"360deg"}"><div class="wrap${i%3?"":" boil"}">${starSVG(COLORS[i%COLORS.length])}</div></div>`;
+  }
+  bgStars.innerHTML=h;
+}
+bgStars.addEventListener("click",e=>{ const st=e.target.closest(".star"); if(!st) return; e.stopPropagation(); st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); burst(e.clientX,e.clientY,8) });
+drawBgStars();
+if("ResizeObserver" in window){ let t; new ResizeObserver(()=>{clearTimeout(t); t=setTimeout(drawBgStars,250)}).observe(document.body); }
+else addEventListener("resize",drawBgStars);
 hero.addEventListener("mousemove",e=>{
   if(reduceMotion) return;
   const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5);
