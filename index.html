@@ -18,7 +18,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink2);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--cream);color:var(--ink2);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -91,16 +92,17 @@ h2{font-family:var(--script);font-weight:400;font-size:clamp(54px,8vw,96px);line
 
 /* ---------- RSVP ---------- */
 .rsvp-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
-@media (max-width:860px){.rsvp-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.rsvp-grid{grid-template-columns:1fr}.rsvp-grid>*{min-width:0}.ticket-wrap{position:static}}
 form.card{background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--blue);position:relative}
 .field{margin-bottom:18px}
 .field label,.legend{display:block;font-weight:800;margin-bottom:6px;font-size:15px}
 .field .hint{font-weight:400;color:#888;font-size:13px}
-.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:2px solid var(--ink2);border-radius:10px;background:var(--cream);outline:none;transition:box-shadow .1s steps(2)}
+.field input,.field textarea,.field select{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--ink2);border-radius:10px;background:var(--cream);outline:none;transition:box-shadow .1s steps(2)}
 .field input:focus,.field textarea:focus{box-shadow:4px 4px 0 var(--yellow)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{cursor:pointer;margin:0}
-.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{position:relative}
+.field .chips input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none;border:0}
 .chips span{display:inline-block;padding:8px 14px;border:2px solid var(--ink2);border-radius:999px;background:#fff;font-weight:600;font-size:15px;transition:transform .1s steps(2)}
 .chips label:hover span{transform:rotate(-3deg)}
 .chips input:checked+span{background:var(--c,var(--yellow));box-shadow:3px 3px 0 var(--ink2);transform:translate(-2px,-2px)}
@@ -114,6 +116,8 @@ form.card{background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padd
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn.alt{background:var(--yellow);color:var(--ink2)}
 .form-msg{margin-top:12px;font-weight:600;min-height:1.4em}
+.form-msg.err{color:#c4252f}
+.field.bad input,.field.bad textarea,.field.bad .chips span,.consent.bad{border-color:#c4252f;box-shadow:0 0 0 3px rgba(196,37,47,.25)}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .consent{margin:4px 0 18px;font-size:14px;background:var(--cream);border:2px dashed var(--ink);border-radius:10px;padding:12px 14px}
 .consent label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -165,7 +169,7 @@ form.card{background:#fff;border:2.5px solid var(--ink2);border-radius:14px;padd
 .stat small{font-size:13px;text-transform:uppercase;letter-spacing:.1em}
 .needs{background:var(--pink);color:#fff;border:2.5px solid var(--ink2);border-radius:12px;padding:10px 16px;font-weight:700;display:none;align-self:center}
 .needs.on{display:block;animation:jit .5s steps(1) infinite}
-.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding-bottom:10px}
 .col{background:var(--paper);border:2.5px solid var(--ink2);border-radius:14px;padding:12px;min-height:220px}
 .col h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--deco);font-weight:700}
 .col h3 .n{background:var(--c);color:var(--ink2);border:2px solid var(--ink2);border-radius:999px;min-width:28px;height:28px;display:inline-grid;place-items:center;font-family:var(--body);font-size:14px}
@@ -224,7 +228,7 @@ h3.sub{font-family:var(--script);font-weight:400;font-size:52px;margin:50px 0 0}
 .vault.unlocking .lock .shackle{transform:translateY(-14px) rotate(-20deg);transform-origin:70px 40px}
 .vault p{margin:6px 0 16px}
 .vault form{display:flex;gap:8px}
-.vault input{flex:1;padding:12px 14px;border:3px solid #111;border-radius:10px;background:#fff;font-family:"Bungee",sans-serif;letter-spacing:.15em;min-width:0}
+.vault input{flex:1;font-size:16px;padding:12px 14px;border:3px solid #111;border-radius:10px;background:#fff;font-family:"Bungee",sans-serif;letter-spacing:.15em;min-width:0}
 .vault.shake{animation:shake .45s steps(6)}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-12px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
 .vault .err{color:var(--pink);font-weight:800;min-height:1.4em;margin-top:10px}
@@ -256,14 +260,25 @@ h3.sub{font-family:var(--script);font-weight:400;font-size:52px;margin:50px 0 0}
 .team .score.bump{animation:pop .4s steps(3)}
 .team .score.neg{color:#c4252f}
 .team .ctr{display:flex;gap:6px;justify-content:center}
-.team .ctr button{border:2px solid #111;background:#fff;border-radius:8px;width:36px;height:30px;cursor:pointer;font-weight:800}
-.team .del{font-size:11px;background:none;border:0;cursor:pointer;color:#888;margin-top:4px;text-decoration:underline}
+.team .ctr button{border:3px solid #111;background:#fff;color:#111;border-radius:10px;width:48px;height:42px;cursor:pointer;font-weight:800;font-size:24px;line-height:1}
+.team .ctr button[data-d="100"]{background:var(--lime)}
+.team .ctr button[data-d="-100"]{background:var(--pink);color:#fff}
+.team .del{font-size:13px;background:none;border:0;cursor:pointer;color:#555;margin-top:6px;text-decoration:underline;padding:4px}
 .game-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.game-tools button{border:3px solid #111;background:var(--yellow);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #111}
+.game-tools button{border:3px solid #111;background:var(--yellow);color:#111;border-radius:10px;padding:10px 16px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:3px 3px 0 #111}
 .game-tools button.ghost{background:var(--cream)}
-.kbd{font-size:13px;color:#ddd;text-align:center;margin-top:12px}
+.kbd{font-size:14px;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:6px 10px;text-align:center;margin-top:12px}
 .kbd kbd{background:#fff;color:#111;border-radius:4px;padding:1px 6px;font-family:var(--body);font-weight:800}
 
+@media (max-width:640px){
+  .jboard{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:4px 0 10px}
+  .jcat{font-size:9px;min-height:64px;padding:6px 3px;border-width:2px;word-break:break-word;hyphens:auto}
+  .tile{font-size:17px;min-height:58px;border-width:3px;border-radius:10px;box-shadow:0 4px 0 #111}
+  .team{min-width:140px;flex:1}
+  .clue .card{padding:16px 14px 18px}
+  .clue .q{margin:18px 0}
+  .marquee{padding:18px 12px}
+}
 /* clue modal */
 .clue{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.65);padding:16px}
 .clue.on{display:grid}
@@ -281,9 +296,10 @@ h3.sub{font-family:var(--script);font-weight:400;font-size:52px;margin:50px 0 0}
 .clue .reveal:active{transform:translateY(4px);box-shadow:0 2px 0 #111}
 .award{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .award .tm{background:rgba(255,255,255,.1);border:2px solid #fff;border-radius:12px;padding:8px 10px}
-.award .tm div{font-weight:800;font-size:15px;margin-bottom:6px}
-.award button{border:3px solid #111;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:800;margin:0 2px}
-.award .yes{background:var(--lime)}.award .no{background:var(--pink);color:#fff}
+.award .tm div{font-weight:800;font-size:17px;margin-bottom:6px;color:#fff}
+.award button{border:3px solid #111;border-radius:10px;padding:10px 14px;cursor:pointer;font-family:"Bungee",sans-serif;font-size:16px;margin:2px;box-shadow:0 4px 0 #111}
+.award button:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+.award .yes{background:var(--lime);color:#111}.award .no{background:#fff;color:#c4252f}
 .award .tm.done{opacity:.45}
 
 /* burst + misc */
@@ -341,7 +357,7 @@ footer .s{font-family:var(--script);font-size:40px;display:block}
   <h2 class="boil">RSVP, besti!</h2>
   <p class="lede">Isi nama kamu, jawab pertanyaan paling penting tahun ini, dan kasih tahu mau bawa apa ke meja potluck. Udah pernah isi? Isi lagi dari perangkat yang sama untuk ganti atau hapus jawabanmu.</p>
   <div class="rsvp-grid">
-    <form class="card" id="rsvpForm" autocomplete="on">
+    <form class="card" id="rsvpForm" autocomplete="on" novalidate>
       <div class="welcome-back" id="welcomeBack"></div>
       <div class="field">
         <label for="fName">Nama kamu</label>
@@ -659,11 +675,11 @@ function applyRundown(d){
   if(!t||t.length<2) return; // older script version: keep the built-in rundown
   const H=t[0].map(h=>String(h).toLowerCase());
   const find=re=>H.findIndex(h=>re.test(h));
-  let start=find(/mulai|start|dari|jam|waktu|time|pukul/), end=find(/selesai|end|sampai|hingga|until/);
+  let start=find(/mulai|start|dari|jam|waktu|time|pukul/), end=find(/selesai|end|finish|stop|akhir|sampai|hingga|until/);
   if(end===start) end=-1;
   const dur=find(/durasi|duration|lama/);
   let title=find(/acara|kegiatan|aktivitas|activity|agenda|event|sesi|judul|title|nama/);
-  let desc=find(/ket|desc|catatan|note|detail|pic|info/);
+  let desc=find(/ket|desc|remark|comment|catatan|note|detail|pic|info/);
   const used=new Set([start,end,dur,title,desc].filter(i=>i>=0));
   if(title<0) title=H.findIndex((_,i)=>!used.has(i)); // first unclaimed column
   if(title>=0) used.add(title);
@@ -705,6 +721,7 @@ function formRec(){
   const f=new FormData(form);
   return {name:(f.get("name")||"").trim(),wish:(f.get("wish")||"").trim(),category:f.get("category")||"",item:(f.get("item")||"").trim(),portions:f.get("portions")||"",note:(f.get("note")||"").trim(),consent:!!f.get("consent")};
 }
+form.addEventListener("change",e=>{const f=e.target.closest(".field,.consent"); if(f) f.classList.remove("bad")});
 form.addEventListener("input",()=>{ const r=formRec(); updateTicket(r,false); checkDupe(r); });
 function checkDupe(r){
   const box=$("#dupe"); const it=r.item.toLowerCase();
@@ -713,17 +730,31 @@ function checkDupe(r){
   const hit=STATE.rsvps.find(x=>x.name.toLowerCase()!==r.name.toLowerCase() && x.item && words.some(w=>x.item.toLowerCase().includes(w)));
   if(hit){box.innerHTML=`👀 <b>${esc(hit.name)}</b> udah bawa “${esc(hit.item)}”. Mau ganti, atau sengaja dobel?`;box.classList.add("on")} else box.classList.remove("on");
 }
+function validate(rec){
+  form.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+  const p=parseInt(rec.portions,10);
+  const checks=[[!rec.name,"#fName","Isi nama kamu dulu ya."],
+    [!rec.category,"#catChips","Pilih kategori bawaanmu dulu ya."],
+    [!rec.item,"#fItem","Tulis kamu mau bawa apa ya."],
+    [rec.portions!==""&&!(p>=1&&p<=99),"#fPor","Jumlah porsi harus 1–99."],
+    [!rec.consent,"#fConsent","Centang kotak persetujuan dulu ya."]];
+  const bad=checks.find(c=>c[0]); if(!bad) return true;
+  const el=$(bad[1]); (el.closest(".field")||el.closest(".consent")).classList.add("bad");
+  const msg=$("#formMsg"); msg.textContent=bad[2]; msg.classList.add("err");
+  el.scrollIntoView({block:"center"}); if(el.tagName!=="DIV") el.focus({preventScroll:true});
+  return false;
+}
 form.addEventListener("submit",async e=>{
   e.preventDefault();
-  const rec=formRec(); if(!rec.name) return;
-  const btn=$("#submitBtn"), msg=$("#formMsg"); btn.disabled=true; btn.textContent="Mengirim…"; msg.textContent="";
+  const rec=formRec(); if(!validate(rec)) return;
+  const btn=$("#submitBtn"), msg=$("#formMsg"); btn.disabled=true; btn.textContent="Mengirim…"; msg.textContent=""; msg.classList.remove("err");
   try{
     const d=await saveRSVP(rec);
     LS.setItem(ME_KEY,JSON.stringify(rec));
     updateTicket(rec,true); confetti(); renderAll();
     msg.textContent=d.updated?`RSVP ${rec.name} sudah diperbarui ✶`:`Yay! Sampai ketemu, ${rec.name} ✶`;
     showWelcome(rec);
-  }catch(err){ msg.textContent="Waduh, gagal kirim. "+err.message; }
+  }catch(err){ msg.textContent="Waduh, gagal kirim. "+err.message; msg.classList.add("err"); }
   btn.disabled=false; btn.textContent="Kirim RSVP ✶";
 });
 $("#deleteBtn").addEventListener("click",async()=>{
